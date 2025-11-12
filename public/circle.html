@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+
+<style>
+    body {
+        padding: 0;
+        margin: 0;
+    }
+
+
+    .circle {
+        width: 500px;
+        height: 500px;
+        left: calc(50% - 250px);
+        top: calc(50% - 250px);
+        border: 5px solid black;
+        border-radius: 1000px;
+        position: absolute;
+    }
+
+
+    .plane {
+        width: 100vw;
+        height: 100vh;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+    }
+
+    .quad {
+        border: 2px solid black;
+
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+    }
+</style>
+
+
+<body>
+
+
+    <div class="mainDiv">
+
+        <div class="plane">
+            <div id="quad1" class="quad">
+
+            </div>
+            <div id="quad1" class="quad">
+
+            </div>
+            <div id="quad1" class="quad">
+
+            </div>
+            <div id="quad1" class="quad">
+
+            </div>
+
+        </div>
+    </div>
+</body>
+
+</html>

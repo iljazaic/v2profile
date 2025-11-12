@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/styles/style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+
+    <div class="mainDiv">
+
+        <div class="frontDiv">
+        </div>
+
+        <div class="titleDiv">
+            <h1 class="tt" id="ttt">
+                Ilja Zaicevs
+            </h1>
+            <h3 class="tt" id="subt">Programming<br>Mathematics<br>Data analysis</h3>
+
+        </div>
+
+        <div class="burger-selector" id="bs">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <div class="leftbar">
+            <div>
+
+            </div>
+            <div class="sidebar-icon">
+                <img class="inv" src="/images/cv.svg">
+            </div>
+            <div class="sidebar-icon">
+
+                <img src="/images/lnkdn.png">
+            </div>
+            <div>
+
+            </div>
+        </div>
+
+
+        <div class="links">
+            <a id="projects" class="striped-bottom">Check out my projects
+            </a><br>
+            <a id="skills" class="striped-bottom">Read about my skills
+            </a>
+            <br>
+            <a id="contact" class="striped-bottom">Contact me
+            </a>
+        </div>
+    </div>
+
+
+</body>
+
+
+<script>
+
+
+
+
+    function untypeContent(element) {
+        return new Promise((resolve) => {
+            function step() {
+                element.innerText = element.innerText.slice(0, -1);
+                if (element.innerText.length > 0) {
+                    setTimeout(step, 4);
+                } else {
+                    resolve();
+                }
+            }
+            step();
+        });
+    }
+    function typeContent(element, content, i = 0) {
+        return new Promise((resolve) => {
+            function typeWriter() {
+                if (i < content.length) {
+                    element.textContent += content.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 4);
+                } else {
+                    resolve();
+                }
+            }
+            typeWriter();
+        });
+    }
+    async function unloadHome() {
+        const ttElements = document.querySelectorAll('.tt');
+        const aElements = document.querySelectorAll('a');
+
+
+        if (document.querySelector('.otherpage') != null) {
+            document.querySelector('.otherpage').remove()
+            document.querySelector('body').style.overflowY = 'hidden'
+        }
+
+
+        const array = [...ttElements, ...aElements];
+        await Promise.all(array.map(element => untypeContent(element)));
+    }
+
+    const projectList = {
+        class: "project",
+        list: [
+            {
+                name: "Reverse-Engineering Geoguessr",
+                tags: [
+                    "Javascript", "Problemsolving", "WebDev", "Backend"
+                ],
+                link: "/projects/geoguessr",
+                description: "Quick project for fun"
+            },
+            {
+                name: "Datagath Automation",
+                tags: [
+                    "Java", "FullStack", "SpringBoot", "Databases", "SQL", "Service"
+                ],
+                link: "/projects/datagath",
+                description: "A WIP service for data gathering automation/simplification via api nodes"
+            },
+            {
+                name: "Chess Bot",
+                tags: [
+                    "C++", "DSA", "CompSci", "Backend"
+                ],
+                link: "/projects/chess-bot",
+                description: "A quick chess bot algorithm in C++ for DSA practice"
+            },
+            {
+                name: "Olerom",
+                tags: ["Networking", "C++", "Python", "Backend", "OSS"],
+                link: "/projects/olerom",
+                description: "An open source util service for exposing ports in NAT-s for remote deployments"
+            },
+            {
+                name: "CountryCharts",
+                tags: ["Python", "Data Analysis", "DataSci"],
+                link: "/projects/countrycharts",
+                description: "Unique Datasets gathered and generated to identify countries"
+            }
+
+        ]
+
+    }
+
+
+
+    const skillList = {
+        class: "skill",
+        list: [
+            {
+                title: "Server Networking",
+                description: "Can build local newtorks, understand network topology and layers.",
+                links: [
+                    {
+                        linkname: "Demostrated in the Homelab project",
+                        href: "/projects/homelab"
+                    },
+                    {
+                        linkname: "Also demonstrated in the Olerom project",
+                        href: "/projects/olerom"
+                    }
+                ]
+            },
+            {
+                title: "C++ Programming",
+                description: "Took Oxford C.E. courses on C++ Algorithms and Data Structures, developed various programms such as a chess bot.",
+                links: [
+                    {
+                        linkname: "Course Certificate",
+                        href: "https://certificates.conted.ox.ac.uk/ab16f090-7510-4186-8c5e-de1df12197e7#acc.XnAlpcTw"
+                    },
+                    {
+                        linkname: "Demostrated in the Chess Bot project",
+                        href: "/projects/chess-bot"
+                    }
+                ]
+            },
+            {
+                title: "Python Data Analysis",
+                description: "Took Oxford C.E. courses in Data Manipulation with Python Pandas; Build datasets for charts games",
+                links: [
+                    {
+                        linkname: "Course Certificate",
+                        href: "/resources/pandas_certificate.pdf"
+                    },
+                    {
+                        linkname: "Demonstrated in the CountryCharts project",
+                        href: "/projects/countrycharts"
+                    }
+                ]
+            },
+            {
+                title: "Cloud Infrastructure",
+                description: "Can work with MS Azure, AWS and Oracle Cloud remote compute infrastrucure",
+                links: []
+            },
+            {
+                title: "Java Software Development",
+                description: "Can build applications with SpringBoot, Hibernate, Apache Struts, etc.",
+                links: [
+                    {
+                        linkname: "Demostrated in the Datagath project",
+                        href: "/projects/datagath"
+                    }
+                ]
+            }
+
+
+        ]
+    }
+
+
+
+    const contactList = {
+        class: "contact",
+        list: [
+            {
+                title: "Find me on LinkedIn",
+                href: "",
+                iconurl:"/images/lnkdn.png"
+            },
+            {
+                title: "Email me",
+                href: "mailto://iljazaicevs@outloo.com",
+                iconurl:"/images/email.png"
+            },
+            {
+                title: "DM me on Discord",
+                href: "https://discord.com",
+                iconurl:"/images/discord.png"
+            }
+        ]
+    }
+
+
+    function buildContactString(i) {
+        const contactJson = contactList.list[i];
+
+        let a = contactJson.title=="DM me on Discord"?"discord":"";
+
+        return `<a class="contact-link" href="${contactJson.href}"><img  class="contact-icon ${a}" src="${contactJson.iconurl}"></a>`;
+    }
+
+    function buildSkillString(i) {
+        const skillJson = skillList.list[i]
+
+
+        let linkString = ``
+        skillJson.links.forEach(linkObj => {
+            linkString += `<a class='skill-link' href="${linkObj.href}">${linkObj.linkname}</a>`;
+        });
+        const skillString = `
+        <div class='skill-wrapper'>
+            <span class="skill-name">
+                ${skillJson.title}
+            </span>
+            <span class="skill-desc">
+                ${skillJson.description}
+            </span>
+            <div class="skill-links">
+                ${linkString}
+            </div>
+        </div>
+        `
+        return skillString;
+    }
+
+
+    function buildProjectString(i) {
+        const projectJson = projectList.list[i];
+
+
+        let tagString = ``
+        projectJson.tags.forEach(tagName => {
+            tagString += `<span class='project-tag'>${tagName}</span>`;
+        });
+
+        const projecthtmltemplate = `
+        <div class='project-wrapper'>
+            <span class="project-name">
+            ${projectJson.name}
+            </span>
+            <div class="project-details">
+            <span class="project-desc">
+            ${projectJson.description}    
+            </span>
+            <div class="project-tags">
+            ${tagString}
+            </div>
+            </div>
+            <a href='${projectJson.link}'>Read More Here</a>
+        </div>
+        `
+
+        return projecthtmltemplate;
+    }
+
+
+
+
+    async function rebuildPage(title, insertionClass, insertionType) {
+        typeContent(document.querySelector('#contact'), "Go Back");
+
+        await typeContent(document.querySelector('#ttt'), title);
+        let insertionString = `<div class='otherpage ${insertionClass}'>`
+
+        const list = insertionType.list;
+
+
+        for (let i = 0; i < list.length; i++) {
+            insertionString += insertionType.class == "skill" ? buildSkillString(i) : insertionType.class == "project" ? buildProjectString(i) : buildContactString(i);
+        }
+        insertionString += `</div>`;
+
+
+        document.querySelector('.titleDiv').innerHTML += insertionString;
+
+
+        document.querySelector('body').style.overflowY = "visible";
+
+        document.querySelector('#contact').onclick = async () => {
+            await unloadHome();
+            loadHome();
+        }
+    }
+
+
+
+
+    async function loadHome() {
+
+        const linkTexts = [
+            'Check out my projects',
+            'Read about my skills',
+            'Contact me'
+        ]
+
+        const ttElements = document.querySelectorAll('.tt');
+        const aElements = document.querySelectorAll('a');
+
+        for (let i = 0; i < aElements.length; i++) {
+            typeContent(aElements[i], linkTexts[i]);
+        }
+        typeContent(document.getElementById('ttt'), "Ilja Zaicevs");
+        typeContent(document.getElementById('subt'), `Programming\nMathematics\nData analysis`);
+        document.querySelector('#contact').onclick = async function () {
+            await unloadHome();
+
+            rebuildPage("Contact Me", "contact-wrapper-space", contactList);
+        }
+
+    }
+    async function loadContacts() {
+
+    }
+
+
+    document.querySelector('#projects').onclick = async function () {
+        await unloadHome();
+
+        rebuildPage("Project Gallery", "project-wrapper-space", projectList);
+    }
+    document.querySelector('#contact').onclick = async function () {
+        await unloadHome();
+
+        rebuildPage("Contact Me", "contact-wrapper-space", contactList);
+    }
+
+    document.querySelector('#skills').onclick = async function () {
+        await unloadHome();
+
+        rebuildPage("My Skills", "skill-wrapper-space", skillList);
+    }
+
+
+
+    document.querySelector('.burger-selector').onmouseenter = function () {
+        document.querySelector('.leftbar').style.left = "0px"
+    }
+
+
+    document.querySelector('.burger-selector').onclick = function () {
+        let lb = document.querySelector('.leftbar')
+        if (lb.style.left == '0px') {
+            if (lb.style.top == "0px") {
+                lb.style.top = "-100px"
+            } else {
+                lb.style.top = "0px"
+            }
+
+        } else {
+            lb.style.left = "0px"
+        }
+
+    }
+
+    document.querySelector('.leftbar').onmouseleave = function () {
+        document.querySelector('.leftbar').style.left = "-200px"
+
+    }
+
+    for (let i = 1; i <= (200); i++) {
+        document.querySelector('.frontDiv').innerHTML += `<div class="cell" id="cell_${i.toString()}"></div>`
+    }
+
+
+    let up = [];
+
+
+    let minDistance = 5;
+
+    function expand(element, n) {
+
+
+        let mult = Math.floor(n / 10);
+        mult = mult * mult;
+        let r = 255 - mult;
+        let g = 255 - mult;
+        let b = 255 - mult;
+
+        let c = 55;
+
+
+        let radius = 4;
+
+        let x = n % 10;
+        let y = Math.floor(n / 10)
+
+
+
+        let c_x = 10;
+        let c_y = 5;
+
+
+
+
+        let distance = Math.floor(Math.sqrt((c_x - x) ** 2 + (c_y - y) ** 2)) * 20;
+        let angle = Math.acos((c_x - x) / distance);
+        angle = Math.deg
+        element.style.setProperty('--rot', angle + `rad`);
+        element.style.setProperty('--trbf', `${-10}px, ${-10}px`);
+
+        r = 100 - distance;
+        g = 100 - distance;
+        b = 255 - distance;
+
+
+
+        element.style.setProperty('--bcgrcl', `rgba(${r}, ${g}, ${b}, 0.2)`);
+
+        element.style.setProperty('--zindx', `1000`);
+
+        element.style.setProperty('--fntsz', element.style.get)
+
+        return;
+    }
+
+
+    function contract(element, n) {
+
+
+
+        element.style.setProperty('--trbf', `0px, 0px`);
+        element.style.setProperty('--zindx', `10`);
+        element.style.setProperty('--bcgrcl', `#ffffff`);
+
+        element.style.setProperty('--bsbf', `none`);
+        let index = up.findIndex((x) => x == n);
+        up.splice(index, 1);
+    }
+
+
+
+
+    function checkCondition(num) {
+
+
+
+
+        return true;
+    }
+
+    function poissonDisk(rand) {
+
+        rand = Math.floor(Math.random() * (200)) + 1;
+        let r = rand;
+        while (!checkCondition(r) && rand <= r) {
+            r += 1;
+            if (r > 200) r = 1;
+        }
+        return rand;
+
+
+    }
+
+    function randomized() {
+
+        let random = poissonDisk();
+
+        expand(document.getElementById('cell_' + random), random);
+        up.push(random);
+        setTimeout(() => {
+            contract(document.getElementById('cell_' + random), random)
+        }, 15000);
+
+
+        setTimeout(() => {
+            randomized();
+        }, 1000)
+    }
+    randomized();
+
+
+</script>
+
+</html>

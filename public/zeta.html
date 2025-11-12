@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zeta Function Expansion</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+        
+        .container {
+            text-align: center;
+        }
+        
+        canvas {
+            border: 1px solid #000;
+            background: #fff;
+        }
+        
+        .controls {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 10px 20px;
+            background: #000;
+            border: none;
+            border-radius: 3px;
+            color: #fff;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background: #333;
+        }
+        
+        .info {
+            color: #000;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <canvas id="zetaCanvas" width="1200" height="800"></canvas>
+        <div class="controls">
+            <button onclick="toggleAnimation()">Play/Pause</button>
+            <button onclick="resetAnimation()">Reset</button>
+            <button onclick="changeSpeed()">Speed: <span id="speedLabel">Normal</span></button>
+        </div>
+        <div class="info">
+            <p>ζ(2 + it) for t: 0 → -50</p>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('zetaCanvas');
+        const ctx = canvas.getContext('2d');
+        const width = canvas.width;
+        const height = canvas.height;
+        const centerX = width / 2;
+        const centerY = height / 2;
+        
+        let currentT = 0;
+        const maxT = 5000;
+        let isAnimating = true;
+        let speedMultiplier = 1;
+        const speeds = [0.5, 1, 2, 4];
+        let speedIndex = 1;
+        
+        const points = [];
+        
+        // Compute Riemann Zeta function ζ(s) where s = real + i*imag
+        function zeta(s, maxTerms = 100) {
+            let real = 0;
+            let imag = 0;
+            
+            for (let n = 1; n <= maxTerms; n++) {
+                const nPowS = Math.pow(n, -s.real);
+                const angle = -s.imag * Math.log(n);
+                
+                real += nPowS * Math.cos(angle);
+                imag += nPowS * Math.sin(angle);
+            }
+            
+            return { real, imag };
+        }
+        
+        function drawAxes() {
+            ctx.strokeStyle = '#ccc';
+            ctx.lineWidth = 1;
+            
+            // X axis
+            ctx.beginPath();
+            ctx.moveTo(0, centerY);
+            ctx.lineTo(width, centerY);
+            ctx.stroke();
+            
+            // Y axis
+            ctx.beginPath();
+            ctx.moveTo(centerX, 0);
+            ctx.lineTo(centerX, height);
+            ctx.stroke();
+            
+            // Labels
+            ctx.fillStyle = '#000';
+            ctx.font = '12px Arial';
+            ctx.fillText('Re(ζ)', centerX + 10, 20);
+            ctx.fillText('Im(ζ)', 10, centerY - 10);
+        }
+        
+        function drawPath() {
+            if (points.length < 2) return;
+            
+            // Draw the path
+            ctx.strokeStyle = '#000';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(points[0].x, points[0].y);
+            
+            for (let i = 1; i < points.length; i++) {
+                ctx.lineTo(points[i].x, points[i].y);
+            }
+            ctx.stroke();
+            
+            // Draw current point
+            if (points.length > 0) {
+                const lastPoint = points[points.length - 1];
+                ctx.fillStyle = '#000';
+                ctx.beginPath();
+                ctx.arc(lastPoint.x, lastPoint.y, 4, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+        
+        function drawInfo() {
+            ctx.fillStyle = '#000';
+            ctx.font = '14px Arial';
+            
+            const s = { real: 2, imag: -currentT };
+            const z = points.length > 0 ? points[points.length - 1].z : { real: 0, imag: 0 };
+            
+            ctx.fillText(`s = 2 + ${currentT.toFixed(2)}i`, 20, height - 60);
+            ctx.fillText(`ζ(s) = ${z.real.toFixed(4)} + ${z.imag.toFixed(4)}i`, 20, height - 35);
+            ctx.fillText(`Progress: ${((currentT / maxT) * 100).toFixed(1)}%`, 20, height - 10);
+        }
+        
+        function animate() {
+            if (isAnimating && currentT <= maxT) {
+                // Clear canvas
+                ctx.fillStyle = '#fff';
+                ctx.fillRect(0, 0, width, height);
+                
+                // Draw axes
+                //drawAxes();
+                
+                // Calculate current point
+                const s = { real: 2, imag: -currentT };
+                const z = zeta(s, 100);
+                
+                // Scale for visualization
+                const scale = 200;
+                const x = 400 + z.real * scale;
+                const y = centerY - z.imag * scale;
+                
+                points.push({ x, y, z, t: currentT });
+                
+                // Draw the path
+                drawPath();
+                
+                // Draw info
+               // drawInfo();
+                
+                // Increment t
+                currentT += 0.05 * 5;
+            } else if (isAnimating && currentT > maxT) {
+                // Keep redrawing at end
+                ctx.fillStyle = '#fff';
+                ctx.fillRect(0, 0, width, height);  
+                drawPath();
+            }
+            
+            requestAnimationFrame(animate);
+        }
+        
+        function toggleAnimation() {
+            isAnimating = !isAnimating;
+        }
+        
+        function resetAnimation() {
+            currentT = 0;
+            points.length = 0;
+            ctx.fillStyle = '#fff';
+            ctx.fillRect(0, 0, width, height);
+            isAnimating = true;
+        }
+        
+        function changeSpeed() {
+            speedIndex = (speedIndex + 1) % speeds.length;
+            speedMultiplier = speeds[speedIndex];
+            const labels = ['Slow', 'Normal', 'Fast', 'Very Fast'];
+            document.getElementById('speedLabel').textContent = labels[speedIndex];
+        }
+        
+        // Initial setup
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, width, height);
+        
+        // Start animation
+        animate();
+    </script>
+</body>
+</html>
